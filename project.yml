@@ -1,0 +1,35 @@
+name: SamzyOfflinePayment
+options:
+  bundleIdPrefix: com.samzytechnology
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  SamzyOfflinePayment:
+    type: application
+    platform: iOS
+    sources:
+      - path: SamzyOfflinePayment
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.samzytechnology.offlinepayment
+        PRODUCT_NAME: Samzy Offline Payment
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Samzy Offline Payment
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    scheme:
+      testTargets:
+        - SamzyOfflinePaymentTests
+  SamzyOfflinePaymentTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: SamzyOfflinePaymentTests
+    dependencies:
+      - target: SamzyOfflinePayment
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.samzytechnology.offlinepayment.tests
+        SWIFT_VERSION: "5.0"
